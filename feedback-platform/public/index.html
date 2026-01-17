@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Intelligence Platform | Cloudflare PM Challenge</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📊 Feedback Intelligence Platform</h1>
+                <p class="subtitle">AI-Powered Feedback Aggregation & Analysis</p>
+                <div class="tech-badges">
+                    <span class="badge">Cloudflare Workers</span>
+                    <span class="badge">D1 Database</span>
+                    <span class="badge">Workers AI</span>
+                    <span class="badge">Cloudflare Pages</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button id="loadDataBtn" class="btn btn-primary">🔄 Load Feedback</button>
+            <button id="generateMockBtn" class="btn btn-secondary">✨ Generate Mock Data</button>
+            <button id="refreshAnalyticsBtn" class="btn btn-secondary">📈 Refresh Analytics</button>
+
+            <div class="filters">
+                <select id="sourceFilter" class="filter-select">
+                    <option value="">All Sources</option>
+                    <option value="github">GitHub</option>
+                    <option value="discord">Discord</option>
+                    <option value="twitter">Twitter</option>
+                    <option value="support">Support</option>
+                </select>
+
+                <select id="sentimentFilter" class="filter-select">
+                    <option value="">All Sentiments</option>
+                    <option value="positive">Positive</option>
+                    <option value="neutral">Neutral</option>
+                    <option value="negative">Negative</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Status Message -->
+        <div id="statusMessage" class="status-message hidden"></div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Summary Cards -->
+            <div class="card summary-cards">
+                <h2>📌 Summary</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalFeedback">0</div>
+                        <div class="stat-label">Total Feedback</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="positiveFeedback">0</div>
+                        <div class="stat-label">Positive</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="negativeFeedback">0</div>
+                        <div class="stat-label">Negative</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="urgentItems">0</div>
+                        <div class="stat-label">Urgent (8+)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sentiment Distribution -->
+            <div class="card">
+                <h2>😊 Sentiment Distribution</h2>
+                <div id="sentimentChart" class="chart"></div>
+            </div>
+
+            <!-- Source Distribution -->
+            <div class="card">
+                <h2>📍 Feedback Sources</h2>
+                <div id="sourceChart" class="chart"></div>
+            </div>
+
+            <!-- Top Themes -->
+            <div class="card">
+                <h2>🏷️ Top Themes</h2>
+                <div id="themesChart" class="chart"></div>
+            </div>
+
+            <!-- Urgent Items -->
+            <div class="card urgent-card">
+                <h2>🚨 High Urgency Items</h2>
+                <div id="urgentList" class="urgent-list">
+                    <p class="empty-state">No urgent items</p>
+                </div>
+            </div>
+
+            <!-- Recent Feedback -->
+            <div class="card feedback-list-card">
+                <h2>💬 Recent Feedback</h2>
+                <div id="feedbackList" class="feedback-list">
+                    <p class="empty-state">No feedback loaded</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with Cloudflare Developer Platform | PM Build Challenge 2026</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
