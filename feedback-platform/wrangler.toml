@@ -1,0 +1,22 @@
+name = "feedback-intelligence"
+main = "src/worker.js"
+compatibility_date = "2024-01-01"
+
+# D1 Database binding
+[[d1_databases]]
+binding = "DB"
+database_name = "feedback-db"
+database_id = "preview-database-id"
+
+# AI binding for Workers AI
+[ai]
+binding = "AI"
+
+# KV namespace for caching (optional)
+[[kv_namespaces]]
+binding = "CACHE"
+id = "preview-kv-id"
+
+# CORS headers for development
+[env.production]
+vars = { ENVIRONMENT = "production" }

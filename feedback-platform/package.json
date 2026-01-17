@@ -1,0 +1,19 @@
+{
+  "name": "feedback-intelligence-platform",
+  "version": "1.0.0",
+  "description": "AI-Powered Feedback Aggregation & Analysis Platform built with Cloudflare Developer Platform",
+  "main": "src/worker.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute feedback-db --local --file=./schema.sql",
+    "db:init:remote": "wrangler d1 execute feedback-db --remote --file=./schema.sql",
+    "pages:deploy": "wrangler pages deploy public --project-name=feedback-intelligence"
+  },
+  "keywords": ["cloudflare", "workers", "d1", "ai", "feedback", "analytics"],
+  "author": "Cloudflare PM Challenge",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^4.59.2"
+  }
+}
